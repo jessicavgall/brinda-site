@@ -388,3 +388,7 @@ footer.site .copy{flex-basis:100%;font-size:12px;border-top:1px solid #F1F3F4;pa
   .sel-cat{display:flex;align-items:center;gap:10px;height:52px;border:1px solid var(--borda);border-radius:999px;background:#fff;padding:0 8px 0 20px;font-size:14px;font-weight:600;color:var(--sub)}
   .sel-cat select{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-weight:600;font-size:15px;color:var(--bordo);height:100%;outline:none}
 }
+
+/* prova virtual: teste */
+.cartao .teste-tit{display:block;font-family:Garet,"Open Sans",sans-serif;font-weight:850;color:var(--pet);font-size:17px;margin-bottom:2px}
+.cartao .aviso-sim{margin:-4px 0 0;font-size:12px;font-style:italic;color:var(--sub)}
