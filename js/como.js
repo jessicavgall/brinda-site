@@ -78,15 +78,40 @@
     gv.style.fontSize = Math.min(4.2, 46 / (nome.length * 1.05)).toFixed(2) + "cqw"; // nomes longos diminuem para caber na garrafa
     sec.classList.toggle("tem-logo", !!st.logo);
     if (st.logo) $("#logo-grav").src = st.logo;
+    // a logo preenche a área de gravação; logos mais largas que altas giram e acompanham a garrafa, como o nome
+    $("#logo-grav").onload = function () {
+      var r = this.naturalWidth / Math.max(1, this.naturalHeight), deitada = r >= 1.25;
+      this.style.setProperty("--gira", deitada ? "-90deg" : "0deg");
+      this.style.width = (deitada ? Math.min(44, 11 * r) : Math.min(11, 44 * r)).toFixed(2) + "cqw";
+    };
     $("#resumo-marca").textContent = st.logo ? "logo enviada" : nome;
     var a = $("#aprovar"); a.classList.toggle("ok", st.aprovado); a.textContent = st.aprovado ? "Mockup aprovado ✓" : "Aprovar mockup";
   }
   $("#marca-in").oninput = function () { st.marca = this.value; st.aprovado = false; marca(); };
   $("#logo-in").onchange = function () {
     var f = this.files && this.files[0]; if (!f) return;
-    if (st.logo) URL.revokeObjectURL(st.logo);
-    st.logo = URL.createObjectURL(f); st.aprovado = false; marca();
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function () { st.logo = recorta(img) || url; st.aprovado = false; marca(); };
+    img.src = url;
   };
+  // corta a margem transparente (ou branca) da logo, para ela aparecer grande na garrafa
+  function recorta(img) {
+    try {
+      var k = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight));
+      var w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      var x = c.getContext("2d"); x.drawImage(img, 0, 0, w, h);
+      var d = x.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (var y = 0; y < h; y++) for (var i = 0; i < w; i++) {
+        var o = (y * w + i) * 4;
+        if (d[o + 3] > 20 && !(d[o] > 240 && d[o + 1] > 240 && d[o + 2] > 240)) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      if (x1 < 0) return null;
+      var cw = x1 - x0 + 1, ch = y1 - y0 + 1, s = document.createElement("canvas"); s.width = cw; s.height = ch;
+      s.getContext("2d").drawImage(c, x0, y0, cw, ch, 0, 0, cw, ch);
+      return s.toDataURL("image/png");
+    } catch (e) { return null; }
+  }
   $("#aprovar").onclick = function () { st.aprovado = !st.aprovado; marca(); };
 
   /* "Quero orçar a minha": coloca a garrafa no orçamento com a cor e a quantidade escolhidas */
