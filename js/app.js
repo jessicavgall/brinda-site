@@ -192,6 +192,14 @@
     $$("[data-add]", raiz).forEach(function (b) { b.onclick = function () { adicionar(b.dataset.add); }; });
   }
 
+  /* ---------- chamada "Chama a Brinda" (início, catálogo e produto) ---------- */
+  var MSG_AJUDA = "Olá! Ainda não sei o que escolher e queria uma sugestão da Brinda.\n\nOcasião: \nPúblico: \nQuantidade: \nPrazo: ";
+  function chamaBrinda(extra) {
+    return '<aside class="chama' + (extra ? " " + extra : "") + '"><div><strong>Ainda não sabe o que escolher?</strong><span>Conte a ocasião, o público e a quantidade. Nós sugerimos as melhores opções.</span></div>' +
+      '<a class="btn btn-bordo" href="' + esc(wa(MSG_AJUDA)) + '" target="_blank" rel="noopener">' + ICON_WA + " Chama a Brinda!</a></aside>";
+  }
+  $$("[data-chama]").forEach(function (el) { el.outerHTML = chamaBrinda(el.dataset.chama); });
+
   /* ---------- home ---------- */
   var mp = $("#mais-pedidos");
   if (mp) {
@@ -255,7 +263,7 @@
       if (ordem === "nome") r = r.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
       else r = r.filter(function (p) { return p.destaque; }).concat(r.filter(function (p) { return !p.destaque; }));
       $("#total").textContent = r.length + (r.length === 1 ? " produto" : " produtos");
-      lista.innerHTML = r.length ? r.slice(0, mostrar).map(cardProd).join("") : '<div class="vazio">Nenhum produto encontrado. Não achou o que procura? <a href="' + wa("Olá! Não encontrei no catálogo o que procuro.") + '" target="_blank" rel="noopener">Fale conosco</a>.</div>';
+      lista.innerHTML = r.length ? r.slice(0, mostrar).map(function (p, i) { return (i === 9 ? chamaBrinda("na-lista") : "") + cardProd(p); }).join("") + (Math.min(r.length, mostrar) <= 9 ? chamaBrinda("na-lista") : "") : '<div class="vazio">Nenhum produto encontrado. Não achou o que procura? <a href="' + wa("Olá! Não encontrei no catálogo o que procuro.") + '" target="_blank" rel="noopener">Fale conosco</a>.</div>';
       $("#mais-btn").parentNode.hidden = r.length <= mostrar;
       ligar(lista);
       var ct = catDe(atual); $("#titulo-cat").textContent = ct.nome || "Catálogo de brindes";
@@ -265,6 +273,7 @@
   }
 
   function paginaProduto(p) {
+    var OPC_PERS = ["Logo", "Nome", "Iniciais", "Frase", "Outra arte", "Ainda não sei"];
     $("#pg-catalogo").hidden = true;
     var pg = $("#pg-produto"); pg.hidden = false;
     var ct = catDe(p.categoria), cores = p.cores || [], foto = 0, corSel = cores.length === 1 ? cap(cores[0].nome) : "";
@@ -277,9 +286,9 @@
       '<div class="info-prod"><span class="cat-l">' + esc(ct.nome || "") + "</span><h1>" + esc(p.nome) + '</h1><p class="desc">' + esc(p.descricao || "") + "</p>" +
       (cores.length ? '<h2>Cor: <span id="cor-n">' + esc(corSel || "escolha uma cor") + '</span></h2><div class="cor-pick">' + cores.map(function (c) { var n = cap(c.nome); return '<button type="button" data-cor="' + esc(n) + '" title="' + esc(n) + '" aria-label="' + esc(n) + '" class="' + (n === corSel ? "on" : "") + '"><i style="background:' + esc(c.hex) + '"></i></button>'; }).join("") + "</div>" : "") +
       '<div class="escolhas"><label class="q">Quantidade<input type="number" id="qtd-p" value="100" min="1"></label>' +
-      '<label class="pz">Personalização<select id="pers-p"><option value="">Quero uma indicação</option><option>Gravação a laser</option><option>Silk</option><option>UV digital</option><option>Tampografia</option><option>Bordado</option><option>Sublimação</option><option>Sem personalização</option></select></label></div>' +
+      '</div><fieldset class="o-que"><legend>O que você quer personalizar?</legend><div>' + OPC_PERS.map(function (o) { return '<button type="button" aria-pressed="false" data-pers="' + o + '">' + o + "</button>"; }).join("") + '</div><small>Pode marcar mais de uma opção. A técnica de personalização é definida conforme o produto, a quantidade e o prazo.</small></fieldset>' +
       '<div class="botoes"><button class="btn btn-bordo" type="button" id="add-p">Adicionar ao orçamento</button><a class="btn btn-wpp-l" target="_blank" rel="noopener" href="' + esc(wa("Olá! Tenho uma dúvida sobre o produto " + p.nome + ": " + location.origin + location.pathname.replace(/[^/]*$/, "") + "p/" + p.slug + ".html")) + '">' + ICON_WA + " Tirar dúvida no WhatsApp</a></div>" +
-      '<div class="copiar"><button class="btn-link" type="button" id="mlink">Copiar link do produto</button></div></div></div></section>' +
+      '<div class="copiar"><button class="btn-link" type="button" id="mlink">Copiar link do produto</button></div></div></div>' + chamaBrinda("no-produto") + "</section>" +
       (rel.length ? '<section class="combina"><div class="wrap"><h2>Combina com</h2><div class="grade">' + rel.map(function (x) { return '<a href="' + linkProd(x) + '">' + mini(x) + "<b>" + esc(x.nome) + "</b></a>"; }).join("") + "</div></div></section>" : "");
     $$("[data-t]", pg).forEach(function (t) {
       t.onclick = function () { foto = +t.dataset.t; $("#foto-p").src = p.fotos[foto]; $$("[data-t]", pg).forEach(function (o) { o.classList.toggle("on", o === t); }); };
@@ -287,9 +296,17 @@
     $$(".cor-pick button", pg).forEach(function (b) {
       b.onclick = function () { corSel = b.dataset.cor; $("#cor-n").textContent = corSel; $$(".cor-pick button", pg).forEach(function (o) { o.classList.toggle("on", o === b); }); };
     });
+    var pers = [];
+    $$("[data-pers]", pg).forEach(function (b) {
+      b.onclick = function () {
+        var o = b.dataset.pers, i = pers.indexOf(o);
+        if (o === "Ainda não sei") pers = i > -1 ? [] : [o];
+        else { pers = pers.filter(function (x) { return x !== "Ainda não sei"; }); if (pers.indexOf(o) > -1) pers.splice(pers.indexOf(o), 1); else pers.push(o); }
+        $$("[data-pers]", pg).forEach(function (x) { var on = pers.indexOf(x.dataset.pers) > -1; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+      };
+    });
     $("#add-p").onclick = function () {
-      var pers = $("#pers-p").value;
-      adicionar(p.id, { qtd: Math.max(1, parseInt($("#qtd-p").value, 10) || 100), cor: corSel, obs: pers ? "personalização: " + pers : "", abrir: true });
+      adicionar(p.id, { qtd: Math.max(1, parseInt($("#qtd-p").value, 10) || 100), cor: corSel, obs: pers.length ? "personalizar: " + pers.join(", ") : "", abrir: true });
     };
     var url = location.origin + location.pathname.replace(/[^/]*$/, "") + "p/" + p.slug + ".html";
     $("#mlink").onclick = function () {
