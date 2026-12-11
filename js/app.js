@@ -47,8 +47,8 @@
   $("#topo").innerHTML =
     '<header class="site"><div class="wrap"><a href="index.html" class="logo"><img src="img/logo.png" alt="Brinda Personalizados" width="1415" height="397"></a>' +
     '<nav id="nav" aria-label="Menu principal"><a href="catalogo.html"' + (pagina === "catalogo" ? ' class="ativo"' : "") + '>Produtos</a><a href="' + casa + '#como">Como funciona</a><a href="' + casa + '#clientes">Quem atendemos</a><a href="' + casa + '#contato">Contato</a></nav>' +
-    '<div class="dir"><a class="fale" href="' + esc(wa(MSG_AJUDA)) + '" target="_blank" rel="noopener" aria-label="Chama a Brinda no WhatsApp">' + ICON_WA + '<span class="t">Chama a Brinda!</span></a>' +
-    '<button class="btn-orc" id="abrir-orc" type="button"><span class="t">Meu orçamento</span><span class="n" id="cont">0</span></button>' +
+    '<div class="dir"><a class="fale" href="' + esc(wa(MSG_AJUDA)) + '" target="_blank" rel="noopener" aria-label="Chama a Brinda no WhatsApp">' + ICON_WA + '<span class="t"><small>Ficou na dúvida?</small>Chama a Brinda!</span><span class="tc">Na dúvida?</span></a>' +
+    '<button class="btn-orc" id="abrir-orc" type="button" aria-label="Meu orçamento" title="Meu orçamento"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.3 10.8a1.6 1.6 0 0 0 1.6 1.2h8.5a1.6 1.6 0 0 0 1.5-1.2L21 7.5H6"/></svg><span class="n" id="cont">0</span></button>' +
     '<button class="menu-btn" id="menu" type="button" aria-label="Menu">☰</button></div></div></header>';
 
   $("#rodape").innerHTML =
@@ -194,13 +194,13 @@
   }
 
   /* ---------- chamada "Chama a Brinda" (início, catálogo e produto) ---------- */
+  // faixa simples: 3 fotos de produtos + pergunta + botão
+  var FOTOS_CHAMA = ["xbz-18678", "cj410", "mc276"].map(function (id) { var p = PRODS.find(function (x) { return x.id === id; }); return p && p.fotos[0]; }).filter(Boolean);
   function chamaBrinda(extra) {
-    return '<aside class="chama' + (extra ? " " + extra : "") + '"><div class="ch-in">' +
-      '<div class="ch-conversa" aria-hidden="true"><p class="b cli">Preciso de brindes para 80 pessoas até o dia 20. O que vocês sugerem?</p>' +
-      '<p class="b bri"><b>Brinda</b>Separamos 3 opções que cabem no seu prazo e no seu orçamento!</p></div>' +
-      '<div class="ch-txt"><span class="ch-sel">Sugestão sem compromisso</span><strong>Ainda não sabe o que escolher? <em>Chama a Brinda!</em></strong>' +
-      '<span>Conte a ocasião, o público e a quantidade. Nós sugerimos as melhores opções.</span></div>' +
-      '<a class="ch-btn" href="' + esc(wa(MSG_AJUDA)) + '" target="_blank" rel="noopener">' + ICON_WA + " Chamar no WhatsApp</a></div></aside>";
+    return '<aside class="chama' + (extra ? " " + extra : "") + '">' +
+      '<div class="ch-fotos" aria-hidden="true">' + FOTOS_CHAMA.map(function (f) { return '<img src="' + esc(f) + '" alt="" loading="lazy">'; }).join("") + '<span>+' + Math.floor(PRODS.length / 10) * 10 + "</span></div>" +
+      '<p><strong>Ainda não sabe o que escolher?</strong> Conte a ocasião e nós sugerimos.</p>' +
+      '<a class="ch-btn" href="' + esc(wa(MSG_AJUDA)) + '" target="_blank" rel="noopener">' + ICON_WA + " Chama a Brinda!</a></aside>";
   }
   $$("[data-chama]").forEach(function (el) { el.outerHTML = chamaBrinda(el.dataset.chama); });
 
@@ -214,8 +214,9 @@
   }
   var fx = $("#faixa");
   if (fx) {
-    var nichos = ["Empresas e indústrias", "Escritórios de advocacia e contabilidade", "RH e onboarding", "Academias e esportes", "Casamentos e aniversários", "Agências e eventos", "Saúde e clínicas", "Imobiliárias e construtoras", "Restaurantes, bares e vinícolas", "Presentes para clientes e parceiros"];
-    fx.innerHTML = nichos.concat(nichos).map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("");
+    // cada segmento leva ao catálogo filtrado pelo nicho correspondente
+    var nichos = [["Empresas e indústrias", "industria"], ["Escritórios de advocacia e contabilidade", "escritorio"], ["RH e onboarding", "escritorio"], ["Academias e esportes", "esportes"], ["Saúde, clínicas e estética", "saude-beleza"], ["Agências e eventos", "eventos"], ["Restaurantes, bares e vinícolas", "gastronomia"], ["Construtoras e agro", "industria"], ["Turismo e hotelaria", "turismo"], ["Marcas sustentáveis", "sustentavel"], ["Casamentos e aniversários", "eventos"]];
+    fx.innerHTML = nichos.concat(nichos).map(function (n, i) { return '<a href="catalogo.html#' + n[1] + '"' + (i >= nichos.length ? ' tabindex="-1" aria-hidden="true"' : "") + ">" + esc(n[0]) + "</a>"; }).join("");
   }
   var cb = $("#cta-briefing");
   if (cb) { cb.href = wa("Olá! Quero enviar um briefing para a Brinda:\n\nOcasião: \nPúblico: \nQuantidade: \nPrazo: \nIdeias ou referências: "); cb.target = "_blank"; cb.rel = "noopener"; }
@@ -240,8 +241,14 @@
 
   function catalogo() {
     $("#pg-produto").hidden = true;
-    var atual = location.hash.slice(1) || new URLSearchParams(location.search).get("cat") || "todos", busca = "", cor = "", ordem = "pedidos", mostrar = 24;
-    if (!catDe(atual).id) atual = "todos";
+    // endereço: catalogo.html#categoria, #nicho ou #categoria+nicho (links antigos continuam funcionando)
+    var NICHOS = window.NICHOS || [], ANTIGAS = { bar: "vinho", squeezes: "garrafas", acessorios: "beleza", casa: "termicas", sustentaveis: "sustentavel" };
+    var nichoDe = function (id) { return NICHOS.filter(function (n) { return n.id === id; })[0] || {}; };
+    var atual = "todos", nicho = "", busca = "", cor = "", ordem = "pedidos", mostrar = 24;
+    decodeURIComponent(location.hash.slice(1) || new URLSearchParams(location.search).get("cat") || "").split("+").forEach(function (x) {
+      x = ANTIGAS[x] || x;
+      if (catDe(x).id) atual = x; else if (nichoDe(x).id) nicho = x;
+    });
     var itens = [{ id: "todos", nome: "Todos" }].concat(CATS);
     $("#filtro-cores").innerHTML = FAMILIAS.map(function (f) { return '<button type="button" data-cor="' + f[0] + '" title="' + f[0] + '" aria-label="' + f[0] + '" style="background:' + f[1] + '"></button>'; }).join("");
     $$("#filtro-cores button").forEach(function (b) { b.onclick = function () { cor = cor === b.dataset.cor ? "" : b.dataset.cor; mostrar = 24; render(); }; });
@@ -251,27 +258,35 @@
     $("#mais-btn").onclick = function () { mostrar += 24; render(); };
     $("#achou-link").href = wa("Olá! Não encontrei no catálogo o que procuro. Preciso de: ");
     // categorias: lista na coluna da esquerda (computador) e campo de seleção (celular)
-    var escolher = function (id) { atual = id; mostrar = 24; history.replaceState(null, "", atual === "todos" ? location.pathname : "#" + atual); render(); };
+    var endereco = function () { var h = [atual === "todos" ? "" : atual, nicho].filter(Boolean).join("+"); history.replaceState(null, "", h ? "#" + h : location.pathname); };
+    var escolher = function (id) { atual = id; mostrar = 24; endereco(); render(); };
+    var escolherNicho = function (id) { nicho = id === nicho ? "" : id; mostrar = 24; endereco(); render(); };
+    $("#sel-nicho").innerHTML = '<option value="">Todos</option>' + NICHOS.map(function (n) { return '<option value="' + n.id + '">' + esc(n.nome) + "</option>"; }).join("");
+    $("#sel-nicho").onchange = function () { nicho = ""; escolherNicho(this.value); };
     $("#sel-cat").innerHTML = itens.map(function (c) { return '<option value="' + c.id + '">' + esc(c.id === "todos" ? "Todas" : c.nome) + "</option>"; }).join("");
     $("#sel-cat").onchange = function () { escolher(this.value); };
     function render() {
       $("#lista-cat").innerHTML = itens.map(function (c) { return '<button type="button" data-c="' + c.id + '" class="' + (c.id === atual ? "on" : "") + '">' + esc(c.id === "todos" ? "Todos os produtos" : c.nome) + "</button>"; }).join("");
       $$("#lista-cat [data-c]").forEach(function (b) { b.onclick = function () { escolher(b.dataset.c); }; });
       $("#sel-cat").value = atual;
+      $("#lista-nicho").innerHTML = NICHOS.map(function (n) { return '<button type="button" data-n="' + n.id + '" class="' + (n.id === nicho ? "on" : "") + '" aria-pressed="' + (n.id === nicho) + '">' + esc(n.nome) + "</button>"; }).join("");
+      $$("#lista-nicho [data-n]").forEach(function (b) { b.onclick = function () { escolherNicho(b.dataset.n); }; });
+      $("#sel-nicho").value = nicho;
       $$("#filtro-cores button").forEach(function (b) { b.classList.toggle("on", b.dataset.cor === cor); });
       $("#limpar-cor").hidden = !cor;
       var q = slugar(busca).replace(/-/g, " ");
       var r = PRODS.filter(function (p) {
-        return (atual === "todos" || p.categoria === atual) && (!cor || temFamilia(p, cor)) && (!q || slugar(p.nome + " " + (p.descricao || "")).replace(/-/g, " ").indexOf(q) > -1);
+        return (atual === "todos" || p.categoria === atual) && (!nicho || (p.nichos || []).indexOf(nicho) > -1) && (!cor || temFamilia(p, cor)) && (!q || slugar(p.nome + " " + (p.descricao || "")).replace(/-/g, " ").indexOf(q) > -1);
       });
       if (ordem === "nome") r = r.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
       else r = r.filter(function (p) { return p.destaque; }).concat(r.filter(function (p) { return !p.destaque; }));
       $("#total").textContent = r.length + (r.length === 1 ? " produto" : " produtos");
-      lista.innerHTML = r.length ? r.slice(0, mostrar).map(function (p, i) { return (i === 9 ? chamaBrinda("na-lista") : "") + cardProd(p); }).join("") + (Math.min(r.length, mostrar) <= 9 ? chamaBrinda("na-lista") : "") : '<div class="vazio">Nenhum produto encontrado. Não achou o que procura? <a href="' + wa("Olá! Não encontrei no catálogo o que procuro.") + '" target="_blank" rel="noopener">Fale conosco</a>.</div>';
+      lista.innerHTML = r.length ? r.slice(0, mostrar).map(function (p, i) { return (i === 6 ? chamaBrinda("na-lista") : "") + cardProd(p); }).join("") + (Math.min(r.length, mostrar) <= 6 ? chamaBrinda("na-lista") : "") : '<div class="vazio">Nenhum produto encontrado. Não achou o que procura? <a href="' + wa("Olá! Não encontrei no catálogo o que procuro.") + '" target="_blank" rel="noopener">Fale conosco</a>.</div>';
       $("#mais-btn").parentNode.hidden = r.length <= mostrar;
       ligar(lista);
-      var ct = catDe(atual); $("#titulo-cat").textContent = ct.nome || "Catálogo de brindes";
-      $("#migalha-atual").textContent = ct.nome || "Catálogo";
+      var ct = catDe(atual), ni = nichoDe(nicho), tit = [ct.nome, ni.nome].filter(Boolean).join(" · ");
+      $("#titulo-cat").textContent = tit || "Catálogo de brindes";
+      $("#migalha-atual").textContent = tit || "Catálogo";
     }
     render();
   }
@@ -292,7 +307,7 @@
       '<div class="escolhas"><label class="q">Quantidade<input type="number" id="qtd-p" value="100" min="1"></label>' +
       '</div><fieldset class="o-que"><legend>O que você quer personalizar?</legend><div>' + OPC_PERS.map(function (o) { return '<button type="button" aria-pressed="false" data-pers="' + o + '">' + o + "</button>"; }).join("") + '</div><small>Pode marcar mais de uma opção. A técnica de personalização é definida conforme o produto, a quantidade e o prazo.</small></fieldset>' +
       '<div class="botoes"><button class="btn btn-bordo" type="button" id="add-p">Adicionar ao orçamento</button><a class="btn btn-wpp-l" target="_blank" rel="noopener" href="' + esc(wa("Olá! Tenho uma dúvida sobre o produto " + p.nome + ": " + location.origin + location.pathname.replace(/[^/]*$/, "") + "p/" + p.slug + ".html")) + '">' + ICON_WA + " Tirar dúvida no WhatsApp</a></div>" +
-      '<div class="copiar"><button class="btn-link" type="button" id="mlink">Copiar link do produto</button></div></div></div>' + chamaBrinda("no-produto") + "</section>" +
+      '<div class="copiar"><button class="btn-link" type="button" id="mlink">Copiar link do produto</button></div></div></div></section>' +
       (rel.length ? '<section class="combina"><div class="wrap"><h2>Combina com</h2><div class="grade">' + rel.map(function (x) { return '<a href="' + linkProd(x) + '">' + mini(x) + "<b>" + esc(x.nome) + "</b></a>"; }).join("") + "</div></div></section>" : "");
     $$("[data-t]", pg).forEach(function (t) {
       t.onclick = function () { foto = +t.dataset.t; $("#foto-p").src = p.fotos[foto]; $$("[data-t]", pg).forEach(function (o) { o.classList.toggle("on", o === t); }); };
