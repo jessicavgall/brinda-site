@@ -5,7 +5,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BAC003",
   "nome": "Sacola em Algodão 140g/m² e Cortiça (39x35cm)",
   "categoria": "sacolas",
-  "descricao": "Sacola em algodão cru 140g/m² com detalhe em cortiça. Alça com altura de 9 cm, ideal para transporte.",
+  "descricao": "Sacola em algodão cru com detalhe em cortiça, resistente e com visual natural. Ótima para eventos e ações sustentáveis. Tamanho aprox.: 39 x 35 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -27,7 +27,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BTN180",
   "nome": "Sacola TNT 80g/m² (34x26cm)",
   "categoria": "sacolas",
-  "descricao": "Sacola em TNT com 80g/m² possui alça de 37cm de ponta a ponta.",
+  "descricao": "Sacola leve em TNT, prática para feiras, eventos e brindes em quantidade. Tamanho aprox.: 34 x 26 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -81,7 +81,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BTN080",
   "nome": "Sacola TNT 80gr (41x37cm)",
   "categoria": "sacolas",
-  "descricao": "Sacola em TNT com 80g/m² possui alça de 43cm de ponta a ponta.",
+  "descricao": "Sacola em TNT leve e econômica, ideal para eventos e kits de boas-vindas. Tamanho aprox.: 41 x 37 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -135,7 +135,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BTN203",
   "nome": "Sacola Térmica em TNT 80g/m² (35x32)",
   "categoria": "sacolas",
-  "descricao": "Sacola térmica em TNT com 80g/m², interior costurado revestido em algodão e folha de alumínio de 2mm. Possui alça com 50cm de ponta a ponta. Conta com um bolso frontal e fêcho em velcro.",
+  "descricao": "Sacola térmica em TNT com revestimento interno térmico, bolso frontal e fecho em velcro. Mantém a temperatura de lanches e bebidas. Tamanho aprox.: 35 x 32 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -173,7 +173,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BP0001",
   "nome": "Sacola/Mochila Poliéster 210D (40x35cm)",
   "categoria": "sacolas",
-  "descricao": "Sacola/Mochila em tecido poliéster 210D.",
+  "descricao": "Sacola que vira mochila, em poliéster leve, com fechamento por cordão. Prática para academia, eventos e passeios. Tamanho aprox.: 40 x 35 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -231,7 +231,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BP0002",
   "nome": "Sacola/Mochila Poliéster 210D (43x32cm)",
   "categoria": "sacolas",
-  "descricao": "Sacola/Mochila em tecido poliéster 210D com bolso frontal com zíper.",
+  "descricao": "Sacola que vira mochila, em poliéster leve, com bolso frontal com zíper. Prática para academia, eventos e passeios. Tamanho aprox.: 43 x 32 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -269,7 +269,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BAC016",
   "nome": "Sacola em Algodão Reciclável 140g/m²",
   "categoria": "sacolas",
-  "descricao": "Bolsa confeccionada em algodão sólido reciclado, com gramatura de 140g/m², dimensões de 42 x 38 cm e alça de comprimento fixo medindo 33 cm.",
+  "descricao": "Sacola em algodão reciclado, resistente e sustentável, com alças de ombro. Tamanho aprox.: 42 x 38 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -328,7 +328,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BAC008",
   "nome": "Sacola em Algodão 140g/m² (42x38cm)",
   "categoria": "sacolas",
-  "descricao": "Sacola em Algodão Cru 140g/m², alça colorida em algodão trançado. Alça com altura de 30 cm, ideal para transporte.",
+  "descricao": "Sacola em algodão cru com alças coloridas em algodão trançado. Resistente e com ótimo espaço para a sua marca. Tamanho aprox.: 42 x 38 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -362,7 +362,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BAC012",
   "nome": "Sacola em Algodão e Juta 220g/m² (35x45x11cm)",
   "categoria": "sacolas",
-  "descricao": "Sacola em Juta com bolso frotal em Algodão Cru 220g/m². Alças resistentes de Algodão Cru,interior revestido em plástico PP. Base plana para maior estabilidade. Alça com altura de 20 cm, ideal para transporte.",
+  "descricao": "Sacola em juta com bolso frontal em algodão, base plana e alças reforçadas. Bonita, resistente e reutilizável. Tamanho aprox.: 35 x 45 x 11 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -384,7 +384,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BJT002",
   "nome": "Sacola em Juta 360g/m² (34x43x16,5cm)",
   "categoria": "sacolas",
-  "descricao": "Sacola de Juta 360g/m². Alças resistentes de Algodão Cru. Base plana para maior estabilidade, interior revestido em plástico PP. Alça com altura de 20 cm, ideal para transporte.",
+  "descricao": "Sacola em juta encorpada, com alças em algodão e base plana. Resistente e perfeita para presentes e ações sustentáveis. Tamanho aprox.: 34 x 43 x 16,5 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -406,7 +406,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BTN120",
   "nome": "Sacola em TNT Laminado 120g/m² (38,5x42cm)",
   "categoria": "sacolas",
-  "descricao": "Sacola em TNT com laminação brilhante de 120g/m², possui alça de 47cm de ponta a ponto.",
+  "descricao": "Sacola em TNT com acabamento laminado brilhante, mais encorpada e elegante. Tamanho aprox.: 38,5 x 42 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -440,7 +440,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BT210",
   "nome": "Bolsa Térmica em algodão e Juta sintética (21x19x15cm)",
   "categoria": "sacolas",
-  "descricao": "Bolsa térmica em Juta sintética e bolso em algodão. Interior costurado revestido em PEVA branco (Polietileno vinil acetato, alternativa ecológica ao PVC), com alça de mão e capacidade de até 5L. Sistema de fechamento por meio de zíper.",
+  "descricao": "Bolsa térmica em juta e algodão, com fechamento em zíper e alça de mão. Capacidade de até 5 litros. Tamanho aprox.: 21 x 19 x 15 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -462,7 +462,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BTN202",
   "nome": "Bolsa Térmica em Poliéster 600D (19x14x12cm)",
   "categoria": "sacolas",
-  "descricao": "Bolsa térmica em Poliéster 600D, interior costurado revestido em algodão e folha de alumínio.",
+  "descricao": "Bolsa térmica compacta em poliéster resistente, com revestimento interno térmico. Ideal para lanches. Tamanho aprox.: 19 x 14 x 12 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -496,7 +496,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BT211",
   "nome": "Bolsa Térmica em algodão e Juta sintética (24x30x20cm)",
   "categoria": "sacolas",
-  "descricao": "Bolsa térmica em Juta sintética e bolso em algodão. Interior costurado revestido em PEVA (Polietileno vinil acetato, alternativa ecológica ao PVC), alça de ombro ajustável e capacidade de até 14L. Possui dois compartimentos térmicos com sistema de fechamento por meio de zíper.",
+  "descricao": "Bolsa térmica em juta e algodão com dois compartimentos, fechamento em zíper e alça de ombro ajustável. Capacidade de até 14 litros. Tamanho aprox.: 24 x 30 x 20 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -518,7 +518,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "BTN200",
   "nome": "Bolsa Térmica em TNT 80g/m² (18x14x13cm)",
   "categoria": "sacolas",
-  "descricao": "Bolsa térmica em TNT com 80g/m², interior costurado revestido em algodão e folha de alumínio.",
+  "descricao": "Bolsa térmica compacta em TNT, com revestimento interno térmico. Leve e prática para o dia a dia. Tamanho aprox.: 18 x 14 x 13 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -560,7 +560,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "NE107",
   "nome": "Nécessaire em Poliéster em 300D",
   "categoria": "sacolas",
-  "descricao": "Nécessaire em poliéster 300D com alça, compartimento frontal com zíper.",
+  "descricao": "Nécessaire em poliéster resistente, com alça e bolso frontal com zíper. Prática para viagens e para o dia a dia.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -590,7 +590,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "MC115",
   "nome": "Mochila para notebook em poliéster 600D",
   "categoria": "mochilas",
-  "descricao": "Mochila confeccionada em tecido externo de poliéster 600D e tecido PVC. Com capacidade total de 19 litros. Possui bolso frontal com fechamento em zíper, um bolso lateral e compartimento interno para notebook de até 15,6”.",
+  "descricao": "Mochila resistente com espaço para notebook de até 15,6\", bolso frontal com zíper e bolso lateral. Capacidade de 19 litros.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -613,7 +613,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "MC276",
   "nome": "Mochila para notebook em Poliéster 300D",
   "categoria": "mochilas",
-  "descricao": "Mochila confeccionada em tecido externo de poliéster 300D e interno em poliéster 190D. Com bolso frontal com zíper, dois bolsos laterais e compartimento interno para notebook de até 15,6”.",
+  "descricao": "Mochila com espaço para notebook de até 15,6\", bolso frontal com zíper e dois bolsos laterais. Leve e versátil para o trabalho.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -643,7 +643,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "MC110",
   "nome": "Mochila para notebook",
   "categoria": "mochilas",
-  "descricao": "Mochila em 100% PU com interior em poliéster 210D e capacidade de 16,5L. Possui compartimento principal com zíper e alça de fechamento em velcro, compartimento frontal com zíper, espaço para notebook de até 15,6”, alça de mão e alça de ombro acolchoada.",
+  "descricao": "Mochila em couro sintético com visual elegante, espaço para notebook de até 15,6\", bolso frontal com zíper e alças acolchoadas. Capacidade de 16,5 litros.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -665,7 +665,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "PL05",
   "nome": "Placa de metal",
   "categoria": "mochilas",
-  "descricao": "Placa de metal imantada prata p/ mochila. Com tamanho 5x2cm ela se faz ideal para fixação em mochilas e malas, aceita gravação a laser. Possui travas para fixação.",
+  "descricao": "Placa de metal prata para aplicar em mochilas e malas, com fixação por travas. Ideal para gravar a sua marca. Tamanho aprox.: 5 x 2 cm.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -687,7 +687,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "GA7650",
   "nome": "Garrafa em alumínio reciclado 600 ml",
   "categoria": "squeezes",
-  "descricao": "Garrafa em alumínio reciclado acabamento mate com capacidade 600ml. Tampa rosqueável em plástico e alça de transporte emborrachada. *Todas as garrafas acompanham etiqueta em papel kraft com descrição do produto.",
+  "descricao": "Garrafa em alumínio reciclado com acabamento fosco, tampa rosqueável e alça emborrachada para levar a qualquer lugar.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -733,7 +733,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "GA7500",
   "nome": "Garrafa PET 500 ml",
   "categoria": "squeezes",
-  "descricao": "Garrafa *RPET com capacidade de até 600ml. Alça de transporte em cordão e tampa rosqueável de metal. *RPET: Tereftalato de polietileno reciclado",
+  "descricao": "Garrafa em plástico reciclado (RPET), leve e transparente, com tampa rosqueável de metal e alça em cordão.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -772,7 +772,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "GA7610",
   "nome": "Garrafa em alumínio reciclado com tampa de bambu 500 ml",
   "categoria": "squeezes",
-  "descricao": "Garrafa de 550 ml em alumínio reciclado com acabamento fosco, exceto na cor branca , tampa rosqueável em bambu e mosquetão na tampa. Cor branca com acabamento brilhoso .",
+  "descricao": "Garrafa em alumínio reciclado com tampa de bambu e mosquetão, leve e com visual natural.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -818,7 +818,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "GA5010",
   "nome": "Coqueteleira inox 600 ml",
   "categoria": "squeezes",
-  "descricao": "Garrafa coqueteleira em aço inox para proteína com capacidade da garrafa de até 750ml e copo com capacidade de 200ml, acompanha mola para mistura e medidor gravado na parede da garrafa.",
+  "descricao": "Coqueteleira em inox para shakes e proteínas, com mola misturadora, medidor e copo extra de 200 ml.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -844,7 +844,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CO9550",
   "nome": "Copo de aço inox parede dupla 450 ml",
   "categoria": "canecas",
-  "descricao": "Copo de 350 ml com parede dupla, interior em inox 304 e exterior em plástico PP, tampa em plástico PP, alça de mão e acabamento com pintura fosca.",
+  "descricao": "Copo térmico com parede dupla, tampa, alça e acabamento fosco. Mantém a bebida na temperatura por mais tempo.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -878,7 +878,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CO9700",
   "nome": "Taça térmica de aço inox parede dupla 350 ml",
   "categoria": "canecas",
-  "descricao": "Copo/taça térmico de 350 ml brilhosa, em inox (interno 304 / externo 201), haste removível em plástico PP, discos de borracha para estabilidade.",
+  "descricao": "Taça térmica em inox com haste removível. Bonita para vinhos, drinks e brindes especiais. Capacidade de 350 ml.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -908,7 +908,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "KWS110",
   "nome": "Kit Copo 200 ml e acessórios para drink (caixa de papelão)",
   "categoria": "bar",
-  "descricao": "Kit drink contendo 1 copo grande de vidro, 1 pinça para gelo, 1 bolsa de veludo e 4 pedras de granito para gelo, acondicionado em caixa presenteável fabricada em papel cartonado resistente.",
+  "descricao": "Kit drink com copo de vidro, pinça para gelo e 4 pedras de granito que gelam sem diluir a bebida, guardadas em saquinho de veludo. Vem em caixa presenteável.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -930,7 +930,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "KV0200",
   "nome": "Kit Vinho 4 peças (caixa de papelão)",
   "categoria": "bar",
-  "descricao": "Kit vinho contendo 1 anel corta-gotas, 1 tampa de metal para garrafa, 1 bico dosador de metal e uma tampa de bambu e 1 saca-rolhas de metal e bambu com corta lacre. Acompanha caixa presenteável fabricada em papel cartonado resistente.",
+  "descricao": "Kit vinho com 4 peças em metal e bambu: saca-rolhas com corta-lacre, bico dosador, anel corta-gotas e tampa para garrafa. Vem em caixa presenteável.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -952,7 +952,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "KWS200",
   "nome": "Kit 2 Copos 200 ml e acessórios para drink",
   "categoria": "bar",
-  "descricao": "Kit drink contendo 2 copos de vidro (200ml cada), 1 pinça para gelo com pontas em silicone e 6 pedras de granito para gelo, acondicionado em caixa presenteável fabricada em papel cartonado resistente. *Os copos possuem design levemente \"torcido\", não tendo o seu corpo plano.",
+  "descricao": "Kit drink para dois, com 2 copos de vidro de 200 ml, pinça para gelo e 6 pedras de granito que gelam sem diluir a bebida. Vem em caixa presenteável.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -974,7 +974,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "KWS100",
   "nome": "Kit Copo 200 ml e acessórios para drink",
   "categoria": "bar",
-  "descricao": "O Kit Drink inclui copo de vidro (200 ml), pegador de gelo em aço inox, sacola pequena em veludo para guardar as pedras, 4 pedras de granito para gelo reutilizáveis e caixa de madeira elegante.",
+  "descricao": "Kit drink com copo de vidro de 200 ml, pegador de gelo e 4 pedras de granito em saquinho de veludo. Vem em caixa de madeira.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -997,7 +997,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "KV0150",
   "nome": "Kit Vinho 4 peças (caixa de madeira)",
   "categoria": "bar",
-  "descricao": "Kit Vinho em bambu com interior em EVA e fecho em inox, suporte para garrafa de vinho de 750 ml (padrão). Contém: saca-rolha de metal com detalhes em bambu e cortador de lacre, anel corta-gotas de metal, bico para servir de metal com tampa em bambu e tampa de metal com detalhe em bambu. *Não acompanha garrafa vinho, imagem meramente ilustrativa.",
+  "descricao": "Kit vinho em caixa de bambu com espaço para uma garrafa: saca-rolhas com corta-lacre, anel corta-gotas, bico dosador e tampa. A garrafa não acompanha.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -1019,7 +1019,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "KC0201",
   "nome": "Kit Churrasco com tábua de bambu, garfo, faca e chaira",
   "categoria": "bar",
-  "descricao": "Kit churrasco com 4 peças: Garfo grande, Faca com 31,7 cm e uma Chaira, todos com cabos de madeira, ambos com cabos de madeira e lâminas em aço inox, e uma Tábua de bambu com 1,2 de espessura. Obs: Os componentes do cabo de madeira e a tábua de bambu poderão apresentar tonalidades diferente.",
+  "descricao": "Kit churrasco com tábua de bambu, garfo, faca e chaira, com cabos de madeira e lâminas em inox.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -1041,7 +1041,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "KCQ100",
   "nome": "Kit Coqueteleira 500 ml e acessórios para drink",
   "categoria": "bar",
-  "descricao": "O kit coqueteleira em aço inox conta com garrafa com capacidade de até 500ml, socador, dosador maior com 40ml de capacidade e pinça, em pintura fosca.",
+  "descricao": "Kit coqueteleira em inox com acabamento fosco: coqueteleira de 500 ml, socador, dosador e pinça. Tudo para preparar drinks.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -1063,7 +1063,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CJ110",
   "nome": "Conjunto caneta e chaveiro",
   "categoria": "kits",
-  "descricao": "Conjunto composto por chaveiro pé de galinha em alumínio reciclado e caneta de acionamento em alumínio reciclado, com régua no corpo e sem clipe.",
+  "descricao": "Conjunto de caneta e chaveiro em alumínio reciclado. A caneta tem régua no corpo.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -1085,7 +1085,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CJ300",
   "nome": "Kit Escritório Caderno, Garrafa e Caneta Metálica",
   "categoria": "kits",
-  "descricao": "Conjunto composto por caderno em material RPET com fechamento magnético,com 100 páginas, caneta modelo twist com detalhe em tecido RPET preto e garrafa de parede dupla em inox (304 interno e 201 externo), com capacidade de 550ml. Acompanha caixa presenteável fabricada em papel cartonado resistente.",
+  "descricao": "Kit escritório com caderno com fechamento magnético, caneta e garrafa térmica de 550 ml. Vem em caixa presenteável.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -1107,7 +1107,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CJ40035",
   "nome": "Kit Escritório Papel Kraft: caneta, lápis, régua, borracha, caderno e bloco",
   "categoria": "kits",
-  "descricao": "Kit escritório, contendo: 1 Bloco de anotações com 40 folhas pautadas bege; 5 Sticky notes colorido com 25 folhas cada; 1 Bloco de anotações adesivo 7,5cm x 7,5cm amarelo com 25 folhas; 1 Porta Cartão; 1 Régua de 15cm de bambu; 1 Apontador para lápis de bambu; 1 Borracha; 1 Caneta de papelão com detalhes em plástico; 2 Lápis de bambu.",
+  "descricao": "Kit escritório em papel kraft e bambu: bloco de anotações, sticky notes, bloco adesivo, porta-cartão, régua, apontador, borracha, caneta e 2 lápis.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -1129,7 +1129,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CAD180",
   "nome": "Kit Escritório A5 Capa em Couro Reciclado e Caneta Metalica",
   "categoria": "kits",
-  "descricao": "Kit caderno de anotações e caneta. O kit acompanha a caneta, e sua embalagem é presentável. O caderno de anotações é feito de material reciclável, em capa dura com miolo 80 folhas pautadas na cor bege.",
+  "descricao": "Caderno com capa dura em material reciclado e 80 folhas pautadas, acompanhado de caneta metálica. Vem em embalagem presenteável.",
   "personalizacao": [
    "Sob consulta"
   ],
@@ -1156,7 +1156,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CA9530",
   "nome": "Caneca Térmica 400 ml",
   "categoria": "canecas",
-  "descricao": "Caneca térmica 400ml, produzida em inox reciclado (304 interno / 201 externo), com tampa em bambu, pintura a pó.",
+  "descricao": "Caneca térmica em inox com tampa de bambu e acabamento em pintura fosca. Capacidade de 400 ml.",
   "cores": [
    {
     "nome": "Branco",
@@ -1186,7 +1186,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CA9540",
   "nome": "Caneca térmica com alça em madeira 400 ml",
   "categoria": "canecas",
-  "descricao": "Caneca térmica com capacidade de 400ml, parede dupla em aço inox (304 interno / 201 externo), alça em madeira.",
+  "descricao": "Caneca térmica em inox com parede dupla e alça em madeira. Capacidade de 400 ml.",
   "cores": [
    {
     "nome": "Branco",
@@ -1212,7 +1212,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CA9510",
   "nome": "Caneca Térmica em Aço Inox",
   "categoria": "canecas",
-  "descricao": "Caneca térmica de 1,3 litros em inox reciclado com parede dupla (interno 304, externo 201), acabamento em pintura a pó, tampa e canudo em plástico PP na cor do produto. *Este modelo na cor branca apresenta material brilhoso em sua composição. Conserva líquidos : ☀️ 2 horas ❄️ 6 horas",
+  "descricao": "Caneca térmica grande em inox com parede dupla, tampa e canudo. Ideal para água e bebidas geladas ao longo do dia. Capacidade de 1,3 litro.",
   "cores": [
    {
     "nome": "Azul",
@@ -1258,7 +1258,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CA8200",
   "nome": "Caneca Térmica em aço inox 350 ml",
   "categoria": "canecas",
-  "descricao": "Caneca Térmica em aço inox (304 interno / 201 externo) de 350ml, alça de mão plástica tipo mosquetão, tampa com vedação e base de apoio em EVA. Conserva líquidos : ☀️ 2 horas ❄️ 4 horas",
+  "descricao": "Caneca térmica em inox com tampa, alça tipo mosquetão e base antiderrapante. Capacidade de 350 ml.",
   "cores": [
    {
     "nome": "Branco",
@@ -1288,7 +1288,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CA9100P",
   "nome": "Caneca em Aço Inox 350 ml",
   "categoria": "canecas",
-  "descricao": "Caneca em aço inox de 350ml com tampa plástica. Tampa com anel de silicone antivazamento. Bico com trava de vedação. Conserva líquidos : ☀️ 2 horas ❄️ 4 horas",
+  "descricao": "Caneca em inox com tampa antivazamento e bico com trava. Capacidade de 350 ml.",
   "cores": [
    {
     "nome": "Inox",
@@ -1310,7 +1310,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CA9400",
   "nome": "Caneca Térmica em Aço Inox 380 ml",
   "categoria": "canecas",
-  "descricao": "Caneca térmica em aço inox com parede dupla isolada à vácuo, tampa de bambu e anel em silicone para vedação, alça lateral com detalhe em bambu. Capacidade 380ml. Conserva líquidos : ☀️ 2 horas ❄️ 4 horas",
+  "descricao": "Caneca térmica em inox com tampa de bambu e alça com detalhe em bambu. Capacidade de 380 ml.",
   "cores": [
    {
     "nome": "Prata",
@@ -1336,7 +1336,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CA8500",
   "nome": "Caneca Térmica em Aço Inox 350 ml",
   "categoria": "canecas",
-  "descricao": "Caneca térmica em aço inox com capacidade 350ml, parede externa com pintura a pó. Parede dupla isolada à vácuo, tampa plástica com anel em silicone para vedação, alça lateral em inox na cor do produto, base em cortiça. Conserva líquidos : ☀️ 3 horas ❄️ 4 horas",
+  "descricao": "Caneca térmica em inox com tampa, alça e base em cortiça. Capacidade de 350 ml.",
   "cores": [
    {
     "nome": "Amarelo",
@@ -1382,7 +1382,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CA8900",
   "nome": "Caneca Térmica em Aço Inox 750 ml",
   "categoria": "canecas",
-  "descricao": "Caneca térmica em aço inox com parede dupla isolada à vácuo, tampa plástica e anel em silicone para vedação, alça lateral. Capacidade 750ml, parede externa com pintura a pó. Conserva líquidos : ☀️ 4 horas ❄️ 6 horas",
+  "descricao": "Caneca térmica grande em inox com tampa e alça. Capacidade de 750 ml.",
   "cores": [
    {
     "nome": "Branco",
@@ -1404,7 +1404,7 @@ window.PRODUTOS = window.PRODUTOS.concat([
   "codigo": "CA8700",
   "nome": "Caneca Térmica em Aço Inox 530 ml",
   "categoria": "canecas",
-  "descricao": "Caneca térmica em aço inox com parede dupla isolada à vácuo, tampa plástica e anel em silicone para vedação, alça lateral. Capacidade 530ml, parede externa com pintura a pó. Conserva líquidos : ☀️ 3 horas ❄️6 horas",
+  "descricao": "Caneca térmica em inox com tampa e alça. Capacidade de 530 ml.",
   "cores": [
    {
     "nome": "Branco",

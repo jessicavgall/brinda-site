@@ -41,12 +41,13 @@
   var detItem = function (i) { return [i.cor ? "cor " + i.cor : "", i.obs || ""].filter(Boolean).join(" · "); };
 
   /* ---------- estrutura comum ---------- */
+  var MSG_AJUDA = "Olá! Ainda não sei o que escolher e queria uma sugestão da Brinda.\n\nOcasião: \nPúblico: \nQuantidade: \nPrazo: ";
   var pagina = document.body.getAttribute("data-pagina");
   var casa = pagina === "home" ? "" : "index.html";
   $("#topo").innerHTML =
     '<header class="site"><div class="wrap"><a href="index.html" class="logo"><img src="img/logo.png" alt="Brinda Personalizados" width="1415" height="397"></a>' +
     '<nav id="nav" aria-label="Menu principal"><a href="catalogo.html"' + (pagina === "catalogo" ? ' class="ativo"' : "") + '>Produtos</a><a href="' + casa + '#como">Como funciona</a><a href="' + casa + '#clientes">Quem atendemos</a><a href="' + casa + '#contato">Contato</a></nav>' +
-    '<div class="dir"><a class="fale" href="' + wa("Olá! Vim pelo site da Brinda e gostaria de falar com vocês.") + '" target="_blank" rel="noopener">Fale conosco</a>' +
+    '<div class="dir"><a class="fale" href="' + esc(wa(MSG_AJUDA)) + '" target="_blank" rel="noopener" aria-label="Chama a Brinda no WhatsApp">' + ICON_WA + '<span class="t">Chama a Brinda!</span></a>' +
     '<button class="btn-orc" id="abrir-orc" type="button"><span class="t">Meu orçamento</span><span class="n" id="cont">0</span></button>' +
     '<button class="menu-btn" id="menu" type="button" aria-label="Menu">☰</button></div></div></header>';
 
@@ -193,10 +194,13 @@
   }
 
   /* ---------- chamada "Chama a Brinda" (início, catálogo e produto) ---------- */
-  var MSG_AJUDA = "Olá! Ainda não sei o que escolher e queria uma sugestão da Brinda.\n\nOcasião: \nPúblico: \nQuantidade: \nPrazo: ";
   function chamaBrinda(extra) {
-    return '<aside class="chama' + (extra ? " " + extra : "") + '"><div><strong>Ainda não sabe o que escolher?</strong><span>Conte a ocasião, o público e a quantidade. Nós sugerimos as melhores opções.</span></div>' +
-      '<a class="btn btn-bordo" href="' + esc(wa(MSG_AJUDA)) + '" target="_blank" rel="noopener">' + ICON_WA + " Chama a Brinda!</a></aside>";
+    return '<aside class="chama' + (extra ? " " + extra : "") + '"><div class="ch-in">' +
+      '<div class="ch-conversa" aria-hidden="true"><p class="b cli">Preciso de brindes para 80 pessoas até o dia 20. O que vocês sugerem?</p>' +
+      '<p class="b bri"><b>Brinda</b>Separamos 3 opções que cabem no seu prazo e no seu orçamento!</p></div>' +
+      '<div class="ch-txt"><span class="ch-sel">Sugestão sem compromisso</span><strong>Ainda não sabe o que escolher? <em>Chama a Brinda!</em></strong>' +
+      '<span>Conte a ocasião, o público e a quantidade. Nós sugerimos as melhores opções.</span></div>' +
+      '<a class="ch-btn" href="' + esc(wa(MSG_AJUDA)) + '" target="_blank" rel="noopener">' + ICON_WA + " Chamar no WhatsApp</a></div></aside>";
   }
   $$("[data-chama]").forEach(function (el) { el.outerHTML = chamaBrinda(el.dataset.chama); });
 
