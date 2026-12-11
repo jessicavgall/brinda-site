@@ -4143,29 +4143,6 @@ window.PRODUTOS = window.PRODUTOS.concat([
   ]
  },
  {
-  "id": "xbz-15207",
-  "codigo": "15207",
-  "nome": "Churrasqueira Portátil Inox Dobrável",
-  "categoria": "churrasco",
-  "nichos": ["gastronomia","industria"],
-  "descricao": "Churrasqueira portátil e dobrável em inox, com duas grelhas e alça. Monta rápido e vai a qualquer lugar. Medidas aprox.: altura 45,5 cm · largura 45,5 cm.",
-  "cores": [
-   {
-    "nome": "Inox",
-    "hex": "#ababab"
-   }
-  ],
-  "personalizacao": [
-   "Sob consulta"
-  ],
-  "fotos": [
-   "img/churrasqueira-portatil-inox-dobravel-1.jpg",
-   "img/churrasqueira-portatil-inox-dobravel-2.jpg",
-   "img/churrasqueira-portatil-inox-dobravel-3.jpg",
-   "img/churrasqueira-portatil-inox-dobravel-4.jpg"
-  ]
- },
- {
   "id": "xbz-15601",
   "codigo": "15601",
   "nome": "Kit Queijo 3 Peças com Tábua de Bambu e Canaleta",
@@ -5282,98 +5259,6 @@ window.PRODUTOS = window.PRODUTOS.concat([
    "img/kit-churrasco-5-pecas-com-pincel-de-silicone-2.jpg",
    "img/kit-churrasco-5-pecas-com-pincel-de-silicone-3.jpg",
    "img/kit-churrasco-5-pecas-com-pincel-de-silicone-4.jpg"
-  ]
- },
- {
-  "id": "xbz-09231",
-  "codigo": "09231",
-  "nome": "Churrasqueira Portátil com Pés Retráteis",
-  "categoria": "churrasco",
-  "nichos": ["gastronomia","industria"],
-  "descricao": "Churrasqueira portátil com pés retráteis, grelha e bandeja para o carvão. Medidas aprox.: altura 13 cm · largura 31 cm · profundidade 31 cm.",
-  "cores": [
-   {
-    "nome": "Preto",
-    "hex": "#0a0809"
-   }
-  ],
-  "personalizacao": [
-   "Sob consulta"
-  ],
-  "fotos": [
-   "img/churrasqueira-portatil-com-pes-retrateis-1.jpg",
-   "img/churrasqueira-portatil-com-pes-retrateis-2.jpg",
-   "img/churrasqueira-portatil-com-pes-retrateis-3.jpg",
-   "img/churrasqueira-portatil-com-pes-retrateis-4.jpg"
-  ]
- },
- {
-  "id": "xbz-09239",
-  "codigo": "09239",
-  "nome": "Churrasqueira Portátil com Pés Montáveis",
-  "categoria": "churrasco",
-  "nichos": ["gastronomia","industria"],
-  "descricao": "Churrasqueira portátil com pés de encaixe que viram alças para carregar. Tem grelha e bandeja para o carvão. Medidas aprox.: altura 22,8 cm · largura 52,3 cm · profundidade 29,5 cm.",
-  "cores": [
-   {
-    "nome": "Preto",
-    "hex": "#0a0809"
-   }
-  ],
-  "personalizacao": [
-   "Sob consulta"
-  ],
-  "fotos": [
-   "img/churrasqueira-portatil-com-pes-montaveis-1.jpg",
-   "img/churrasqueira-portatil-com-pes-montaveis-2.jpg",
-   "img/churrasqueira-portatil-com-pes-montaveis-3.jpg",
-   "img/churrasqueira-portatil-com-pes-montaveis-4.jpg"
-  ]
- },
- {
-  "id": "xbz-09240",
-  "codigo": "09240",
-  "nome": "Churrasqueira Portátil Inox com Prateleiras",
-  "categoria": "churrasco",
-  "nichos": ["gastronomia","industria"],
-  "descricao": "Churrasqueira dobrável em inox com prateleiras laterais e inferior, e várias grelhas. Ideal para levar a passeios e acampamentos. Medidas aprox.: altura 70,5 cm · largura 32,5 cm · comprimento 103,3 cm.",
-  "cores": [
-   {
-    "nome": "Inox",
-    "hex": "#ababab"
-   }
-  ],
-  "personalizacao": [
-   "Sob consulta"
-  ],
-  "fotos": [
-   "img/churrasqueira-portatil-inox-com-prateleiras-1.jpg",
-   "img/churrasqueira-portatil-inox-com-prateleiras-2.jpg",
-   "img/churrasqueira-portatil-inox-com-prateleiras-3.jpg",
-   "img/churrasqueira-portatil-inox-com-prateleiras-4.jpg"
-  ]
- },
- {
-  "id": "xbz-09232",
-  "codigo": "09232",
-  "nome": "Churrasqueira Portátil com Alças de Madeira",
-  "categoria": "churrasco",
-  "nichos": ["gastronomia","industria"],
-  "descricao": "Churrasqueira portátil com alças de madeira, grelha e bandeja para o carvão. Medidas aprox.: altura 10,7 cm · largura 36 cm · profundidade 29 cm.",
-  "cores": [
-   {
-    "nome": "Bege",
-    "hex": "#989866"
-   }
-  ],
-  "personalizacao": [
-   "Sob consulta"
-  ],
-  "fotos": [
-   "img/churrasqueira-portatil-com-alcas-de-madeira-1.jpg",
-   "img/churrasqueira-portatil-com-alcas-de-madeira-2.jpg",
-   "img/churrasqueira-portatil-com-alcas-de-madeira-3.jpg",
-   "img/churrasqueira-portatil-com-alcas-de-madeira-4.jpg"
   ]
  },
  {

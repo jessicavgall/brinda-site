@@ -194,15 +194,6 @@
   }
 
   /* ---------- chamada "Chama a Brinda" (início, catálogo e produto) ---------- */
-  // faixa simples: 3 fotos de produtos + pergunta + botão
-  var FOTOS_CHAMA = ["xbz-18678", "cj410", "mc276"].map(function (id) { var p = PRODS.find(function (x) { return x.id === id; }); return p && p.fotos[0]; }).filter(Boolean);
-  function chamaBrinda(extra) {
-    return '<aside class="chama' + (extra ? " " + extra : "") + '">' +
-      '<div class="ch-fotos" aria-hidden="true">' + FOTOS_CHAMA.map(function (f) { return '<img src="' + esc(f) + '" alt="" loading="lazy">'; }).join("") + '<span>+' + Math.floor(PRODS.length / 10) * 10 + "</span></div>" +
-      '<p><strong>Ainda não sabe o que escolher?</strong> Conte a ocasião e nós sugerimos.</p>' +
-      '<a class="ch-btn" href="' + esc(wa(MSG_AJUDA)) + '" target="_blank" rel="noopener">' + ICON_WA + " Chama a Brinda!</a></aside>";
-  }
-  $$("[data-chama]").forEach(function (el) { el.outerHTML = chamaBrinda(el.dataset.chama); });
 
   /* ---------- home ---------- */
   var mp = $("#mais-pedidos");
@@ -281,7 +272,7 @@
       if (ordem === "nome") r = r.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
       else r = r.filter(function (p) { return p.destaque; }).concat(r.filter(function (p) { return !p.destaque; }));
       $("#total").textContent = r.length + (r.length === 1 ? " produto" : " produtos");
-      lista.innerHTML = r.length ? r.slice(0, mostrar).map(function (p, i) { return (i === 6 ? chamaBrinda("na-lista") : "") + cardProd(p); }).join("") + (Math.min(r.length, mostrar) <= 6 ? chamaBrinda("na-lista") : "") : '<div class="vazio">Nenhum produto encontrado. Não achou o que procura? <a href="' + wa("Olá! Não encontrei no catálogo o que procuro.") + '" target="_blank" rel="noopener">Fale conosco</a>.</div>';
+      lista.innerHTML = r.length ? r.slice(0, mostrar).map(cardProd).join("") : '<div class="vazio">Nenhum produto encontrado. Não achou o que procura? <a href="' + wa("Olá! Não encontrei no catálogo o que procuro.") + '" target="_blank" rel="noopener">Fale conosco</a>.</div>';
       $("#mais-btn").parentNode.hidden = r.length <= mostrar;
       ligar(lista);
       var ct = catDe(atual), ni = nichoDe(nicho), tit = [ct.nome, ni.nome].filter(Boolean).join(" · ");
