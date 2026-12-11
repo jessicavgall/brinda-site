@@ -2,7 +2,7 @@
    ORGANIZACAO: categoria e nichos escolhidos por produto (só o que difere do cadastro).
    FAVORITOS: produtos da seção "Mais pedidos" do início, na ordem. Não precisa editar à mão. */
 window.ORGANIZACAO = {};
-window.FAVORITOS = ["xbz-18678", "xbz-09073", "xbz-09188", "mc276"];
+window.FAVORITOS = ["xbz-07806","ne107","bac008","ga7650","xbz-09197","xbz-06024","xbz-07443","xbz-09384"];
 (function () {
   var o = window.ORGANIZACAO || {};
   (window.PRODUTOS || []).forEach(function (p) {
