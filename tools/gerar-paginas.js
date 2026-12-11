@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path");
 const raiz = path.join(__dirname, "..");
 global.window = { PRODUTOS: [], CATEGORIAS: [] };
-["produtos", "produtos-asia", "produtos-xbz"].forEach(f => eval(fs.readFileSync(path.join(raiz, "js", f + ".js"), "utf8")));
+["produtos", "produtos-asia", "produtos-xbz", "organizacao"].forEach(f => eval(fs.readFileSync(path.join(raiz, "js", f + ".js"), "utf8")));
 const DOM = "https://personalizadosbrinda.com";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 fs.mkdirSync(path.join(raiz, "p"), { recursive: true });

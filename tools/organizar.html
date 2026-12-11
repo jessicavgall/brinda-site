@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Organizar produtos | Brinda</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#F8F5F1;color:#0F414A;font-size:15px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E7DED6;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+header h1{margin:0;font-size:19px;color:#4E2220;flex:1 1 220px}
+header h1 small{display:block;font-size:12.5px;font-weight:400;color:#6B7A7D}
+.btn{border:1px solid #4E2220;background:#fff;color:#4E2220;border-radius:999px;padding:9px 18px;font-weight:700}
+.btn.p{background:#4E2220;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+#estado{font-size:13.5px;font-weight:600;color:#8A5A00}
+#estado.ok{color:#2F7A4B}
+.barra{background:#fff;border-bottom:1px solid #E7DED6;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.barra input[type=search],.barra select{height:38px;border:1px solid #D9CFC6;border-radius:10px;padding:0 10px;background:#fff}
+.barra input[type=search]{flex:1 1 200px;min-width:160px}
+.barra label{display:flex;align-items:center;gap:6px;font-size:14px}
+#favs{background:#FBF1EF;border-bottom:1px solid #E7DED6;padding:10px 20px}
+#favs h2{margin:0 0 8px;font-size:14px;color:#4E2220}
+#favs h2 span{font-weight:400;color:#6B7A7D}
+.fl{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.fi{flex:0 0 auto;width:104px;background:#fff;border:1px solid #E7DED6;border-radius:12px;padding:6px;text-align:center;font-size:11.5px}
+.fi img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#F8F5F1}
+.fi div{display:flex;justify-content:space-between;margin-top:4px}
+.fi button{border:0;background:none;padding:2px 6px;font-size:14px}
+.vazio{color:#6B7A7D;font-size:13.5px}
+main{padding:18px 20px 120px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.c{background:#fff;border:2px solid transparent;border-radius:16px;padding:10px;position:relative;box-shadow:0 1px 4px rgba(15,65,74,.08)}
+.c.mod{border-color:#E8A93A}
+.c.sel{border-color:#0F414A;background:#F0F7F8}
+.c .foto{width:100%;aspect-ratio:1;object-fit:contain;background:#F8F5F1;border-radius:10px;display:block}
+.c .nome{font-weight:700;font-size:13.5px;margin:8px 0 6px;min-height:36px;line-height:1.3}
+.c select{width:100%;height:34px;border:1px solid #D9CFC6;border-radius:8px;padding:0 6px;background:#fff;font-size:13.5px}
+.ns{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ns button{border:1px solid #D9CFC6;background:#fff;border-radius:999px;padding:3px 9px;font-size:12px}
+.ns button.on{background:#0F414A;border-color:#0F414A;color:#fff}
+.sl{position:absolute;top:14px;left:14px;width:22px;height:22px;accent-color:#0F414A}
+.st{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:21px;line-height:1;color:#B8AEA4;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.st.on{color:#E8A93A}
+#lote{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0F414A;color:#fff;padding:12px 20px;display:none;flex-wrap:wrap;gap:10px;align-items:center}
+#lote.on{display:flex}
+#lote select{height:36px;border-radius:8px;border:0;padding:0 8px;color:#0F414A}
+#lote .btn{background:#fff;color:#0F414A;border-color:#fff;padding:7px 14px}
+#msg{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:40;background:#4E2220;color:#fff;padding:12px 20px;border-radius:12px;max-width:90vw;display:none;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+#msg.erro{background:#B3261E}
+#msg.on{display:block}
+@media(max-width:600px){main{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}.barra,header,#favs{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Organizar produtos<small>Escolha a categoria, os nichos e os favoritos (seção "Mais pedidos" do início).</small></h1>
+  <span id="estado"></span>
+  <button class="btn" id="salvar" disabled>Salvar</button>
+  <button class="btn p" id="publicar">Salvar e publicar no site</button>
+</header>
+
+<section id="favs"></section>
+
+<div class="barra">
+  <input type="search" id="busca" placeholder="Buscar produto...">
+  <select id="fcat"></select>
+  <select id="fnicho"></select>
+  <label><input type="checkbox" id="ffav"> Só favoritos</label>
+  <label><input type="checkbox" id="fmod"> Só alterados</label>
+  <button class="btn" id="todos">Selecionar os que aparecem</button>
+  <span id="cont" class="vazio"></span>
+</div>
+
+<main id="grade"></main>
+
+<div id="lote">
+  <b id="ln"></b>
+  <select id="lcat"></select><button class="btn" id="lmover">Mover para a categoria</button>
+  <select id="lnicho"></select><button class="btn" id="lmais">+ nicho</button><button class="btn" id="lmenos">− nicho</button>
+  <button class="btn" id="lfav">⭐ Favoritar</button>
+  <button class="btn" id="llimpar">Limpar seleção</button>
+</div>
+<div id="msg"></div>
+
+<script>
+var D, P = [], ORIG = {}, FAV = [], FAV0 = "", SEL = new Set();
+var $ = function (s) { return document.querySelector(s); };
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+var nomeCat = function (id) { return (D.categorias.filter(function (c) { return c.id === id; })[0] || {}).nome || id; };
+var chave = function (p) { return p.categoria + "|" + p.nichos.slice().sort().join(","); };
+var alterado = function (p) { return chave(p) !== ORIG[p.id]; };
+var sujo = function () { return FAV.join() !== FAV0 || P.some(alterado); };
+
+function aviso(t, erro) { var m = $("#msg"); m.textContent = t; m.className = "on" + (erro ? " erro" : ""); clearTimeout(aviso.t); aviso.t = setTimeout(function () { m.className = ""; }, erro ? 9000 : 5000); }
+
+function api(url, corpo) {
+  return fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-Organizar": "1" }, body: JSON.stringify(corpo || {}) })
+    .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.erro || "Erro"); return j; }); });
+}
+
+function carregar() {
+  return fetch("/api/dados", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    D = d; P = d.produtos; FAV = d.favoritos.slice(); FAV0 = FAV.join(); ORIG = {};
+    P.forEach(function (p) { ORIG[p.id] = chave(p); });
+    var oc = '<option value="">Todas as categorias</option>' + d.categorias.map(function (c) { return '<option value="' + c.id + '">' + esc(c.nome) + "</option>"; }).join("");
+    $("#fcat").innerHTML = oc;
+    $("#lcat").innerHTML = d.categorias.map(function (c) { return '<option value="' + c.id + '">' + esc(c.nome) + "</option>"; }).join("");
+    var on = d.nichos.map(function (n) { return '<option value="' + n.id + '">' + esc(n.nome) + "</option>"; }).join("");
+    $("#fnicho").innerHTML = '<option value="">Todos os nichos</option><option value="_nenhum">Sem nicho</option>' + on;
+    $("#lnicho").innerHTML = on;
+    desenhar();
+  });
+}
+
+function filtrados() {
+  var q = $("#busca").value.trim().toLowerCase(), c = $("#fcat").value, n = $("#fnicho").value, f = $("#ffav").checked, m = $("#fmod").checked;
+  return P.filter(function (p) {
+    return (!q || p.nome.toLowerCase().indexOf(q) > -1) && (!c || p.categoria === c) &&
+      (!n || (n === "_nenhum" ? !p.nichos.length : p.nichos.indexOf(n) > -1)) &&
+      (!f || FAV.indexOf(p.id) > -1) && (!m || alterado(p));
+  });
+}
+
+function desenharFavs() {
+  var h = '<h2>⭐ Mais pedidos no início <span>(' + FAV.length + " de 8 · aparecem nesta ordem)</span></h2>";
+  if (!FAV.length) h += '<div class="vazio">Nenhum favorito: o site vai mostrar os 4 de sempre. Clique na estrela de um produto para escolher.</div>';
+  else h += '<div class="fl">' + FAV.map(function (id, i) {
+    var p = P.filter(function (x) { return x.id === id; })[0]; if (!p) return "";
+    return '<div class="fi"><img src="/' + esc(p.foto) + '" alt=""><span>' + esc(p.nome) + '</span><div><button data-m="' + i + '" data-d="-1" title="Mover para trás">←</button><button data-x="' + i + '" title="Tirar">✕</button><button data-m="' + i + '" data-d="1" title="Mover para frente">→</button></div></div>';
+  }).join("") + "</div>";
+  $("#favs").innerHTML = h;
+}
+
+function desenhar() {
+  desenharFavs();
+  var l = filtrados();
+  $("#cont").textContent = l.length + " de " + P.length + " produtos";
+  $("#grade").innerHTML = l.map(function (p) {
+    var f = FAV.indexOf(p.id) > -1;
+    return '<article class="c' + (alterado(p) ? " mod" : "") + (SEL.has(p.id) ? " sel" : "") + '" data-id="' + esc(p.id) + '">' +
+      '<input class="sl" type="checkbox"' + (SEL.has(p.id) ? " checked" : "") + ' title="Selecionar">' +
+      '<button class="st' + (f ? " on" : "") + '" title="' + (f ? "Tirar dos favoritos" : "Favoritar (Mais pedidos)") + '">' + (f ? "★" : "☆") + "</button>" +
+      '<img class="foto" loading="lazy" src="/' + esc(p.foto) + '" alt="">' +
+      '<div class="nome">' + esc(p.nome) + "</div>" +
+      '<select class="cat">' + D.categorias.map(function (c) { return '<option value="' + c.id + '"' + (c.id === p.categoria ? " selected" : "") + ">" + esc(c.nome) + "</option>"; }).join("") + "</select>" +
+      '<div class="ns">' + D.nichos.map(function (n) { return '<button data-n="' + n.id + '" class="' + (p.nichos.indexOf(n.id) > -1 ? "on" : "") + '">' + esc(n.nome) + "</button>"; }).join("") + "</div></article>";
+  }).join("");
+  estado();
+}
+
+function estado() {
+  var n = P.filter(alterado).length + (FAV.join() !== FAV0 ? 1 : 0);
+  $("#estado").textContent = sujo() ? "● alterações ainda não salvas" : "";
+  $("#estado").className = "";
+  $("#salvar").disabled = !sujo();
+  $("#lote").className = SEL.size ? "on" : "";
+  $("#ln").textContent = SEL.size + " selecionado" + (SEL.size > 1 ? "s" : "");
+}
+
+function achar(id) { return P.filter(function (p) { return p.id === id; })[0]; }
+function atualizarCard(id) {
+  var el = document.querySelector('.c[data-id="' + id + '"]'); if (!el) return;
+  var p = achar(id);
+  el.classList.toggle("mod", alterado(p)); el.classList.toggle("sel", SEL.has(id));
+  el.querySelector(".cat").value = p.categoria;
+  el.querySelector(".sl").checked = SEL.has(id);
+  Array.prototype.forEach.call(el.querySelectorAll(".ns button"), function (b) { b.classList.toggle("on", p.nichos.indexOf(b.dataset.n) > -1); });
+  var f = FAV.indexOf(id) > -1, s = el.querySelector(".st"); s.classList.toggle("on", f); s.textContent = f ? "★" : "☆";
+}
+function alternarFav(id) {
+  var i = FAV.indexOf(id);
+  if (i > -1) FAV.splice(i, 1);
+  else { if (FAV.length >= 8) return aviso("O início mostra no máximo 8 favoritos. Tire um antes de adicionar outro.", true); FAV.push(id); }
+  desenharFavs(); atualizarCard(id); estado();
+}
+
+$("#grade").addEventListener("click", function (e) {
+  var c = e.target.closest(".c"); if (!c) return; var id = c.dataset.id, p = achar(id);
+  if (e.target.classList.contains("st")) return alternarFav(id);
+  if (e.target.classList.contains("sl")) { SEL[e.target.checked ? "add" : "delete"](id); atualizarCard(id); return estado(); }
+  var b = e.target.closest(".ns button");
+  if (b) { var i = p.nichos.indexOf(b.dataset.n); if (i > -1) p.nichos.splice(i, 1); else p.nichos.push(b.dataset.n); atualizarCard(id); estado(); }
+});
+$("#grade").addEventListener("change", function (e) {
+  if (!e.target.classList.contains("cat")) return;
+  var id = e.target.closest(".c").dataset.id; achar(id).categoria = e.target.value; atualizarCard(id); estado();
+});
+$("#favs").addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.x != null) { var id = FAV[+b.dataset.x]; FAV.splice(+b.dataset.x, 1); desenharFavs(); atualizarCard(id); return estado(); }
+  var i = +b.dataset.m, j = i + +b.dataset.d; if (j < 0 || j >= FAV.length) return;
+  var t = FAV[i]; FAV[i] = FAV[j]; FAV[j] = t; desenharFavs(); estado();
+});
+["#busca", "#fcat", "#fnicho", "#ffav", "#fmod"].forEach(function (s) { $(s).addEventListener("input", desenhar); });
+$("#todos").onclick = function () { filtrados().forEach(function (p) { SEL.add(p.id); }); desenhar(); };
+$("#llimpar").onclick = function () { SEL.clear(); desenhar(); };
+$("#lmover").onclick = function () { var c = $("#lcat").value; SEL.forEach(function (id) { achar(id).categoria = c; }); aviso(SEL.size + " produto(s) movido(s) para " + nomeCat(c) + "."); SEL.clear(); desenhar(); };
+$("#lmais").onclick = function () { var n = $("#lnicho").value; SEL.forEach(function (id) { var p = achar(id); if (p.nichos.indexOf(n) < 0) p.nichos.push(n); }); desenhar(); };
+$("#lmenos").onclick = function () { var n = $("#lnicho").value; SEL.forEach(function (id) { var p = achar(id); p.nichos = p.nichos.filter(function (x) { return x !== n; }); }); desenhar(); };
+$("#lfav").onclick = function () {
+  var ok = true; SEL.forEach(function (id) { if (FAV.indexOf(id) < 0) { if (FAV.length >= 8) ok = false; else FAV.push(id); } });
+  if (!ok) aviso("O início mostra no máximo 8 favoritos; os que passaram disso não entraram.", true);
+  desenhar();
+};
+
+function corpo() {
+  var o = {}; P.forEach(function (p) { o[p.id] = { categoria: p.categoria, nichos: p.nichos }; });
+  return { produtos: o, favoritos: FAV };
+}
+function salvar() {
+  return api("/api/salvar", corpo()).then(function (r) {
+    P.forEach(function (p) { ORIG[p.id] = chave(p); }); FAV0 = FAV.join(); desenhar();
+    return r;
+  });
+}
+$("#salvar").onclick = function () { salvar().then(function () { aviso("Salvo neste computador. Para o site mudar, clique em “Salvar e publicar”."); }).catch(function (e) { aviso(e.message, true); }); };
+$("#publicar").onclick = function () {
+  var b = this; b.disabled = true; b.textContent = "Publicando...";
+  salvar().then(function () { return api("/api/publicar"); }).then(function (r) { aviso(r.msg); $("#estado").textContent = "✓ " + r.msg; $("#estado").className = "ok"; })
+    .catch(function (e) { aviso(e.message, true); }).then(function () { b.disabled = false; b.textContent = "Salvar e publicar no site"; });
+};
+window.addEventListener("beforeunload", function (e) { if (sujo()) { e.preventDefault(); e.returnValue = ""; } });
+carregar();
+</script>
+</body>
+</html>
