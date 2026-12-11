@@ -38,7 +38,7 @@ function salvar(corpo) {
     if (!igual({ categoria: x.categoria, nichos: n }, base[p.id])) org[p.id] = { categoria: x.categoria, nichos: n };
   });
   const ids = new Set(w.PRODUTOS.map(p => p.id));
-  const fav = (corpo.favoritos || []).filter(i => ids.has(i)).slice(0, 8);
+  const fav = (corpo.favoritos || []).filter(i => ids.has(i)).slice(0, 10);
   const txt = fs.readFileSync(ARQ, "utf8");
   const fim = txt.indexOf("(function () {");
   const cab = txt.slice(0, txt.indexOf("window.ORGANIZACAO"));

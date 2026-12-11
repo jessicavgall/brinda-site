@@ -198,7 +198,7 @@
   /* ---------- home ---------- */
   var mp = $("#mais-pedidos");
   if (mp) {
-    mp.innerHTML = (window.FAVORITOS && window.FAVORITOS.length ? window.FAVORITOS.slice(0, 8) : mp.dataset.ids.split(",")).map(porId).filter(Boolean).map(function (p, k) {
+    mp.innerHTML = (window.FAVORITOS && window.FAVORITOS.length ? window.FAVORITOS.slice(0, 10) : mp.dataset.ids.split(",")).map(porId).filter(Boolean).map(function (p, k) {
       var c = p.cores || [];
       return '<a class="mp card rv" style="--d:' + (k * 0.06) + 's" href="' + linkProd(p) + '">' + mini(p) + "<b>" + esc(p.nome) + '</b><span class="linha"><span class="bolas">' + c.slice(0, 4).map(function (x) { return '<i style="background:' + esc(x.hex) + '"></i>'; }).join("") + "</span><small>" + c.length + (c.length === 1 ? " cor" : " cores") + '</small><span class="orcar">Orçar →</span></span></a>';
     }).join("");

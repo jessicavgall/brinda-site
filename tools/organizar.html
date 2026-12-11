@@ -125,7 +125,7 @@ function filtrados() {
 }
 
 function desenharFavs() {
-  var h = '<h2>⭐ Mais pedidos no início <span>(' + FAV.length + " de 8 · aparecem nesta ordem)</span></h2>";
+  var h = '<h2>⭐ Mais pedidos no início <span>(' + FAV.length + " de 10 · aparecem nesta ordem)</span></h2>";
   if (!FAV.length) h += '<div class="vazio">Nenhum favorito: o site vai mostrar os 4 de sempre. Clique na estrela de um produto para escolher.</div>';
   else h += '<div class="fl">' + FAV.map(function (id, i) {
     var p = P.filter(function (x) { return x.id === id; })[0]; if (!p) return "";
@@ -173,7 +173,7 @@ function atualizarCard(id) {
 function alternarFav(id) {
   var i = FAV.indexOf(id);
   if (i > -1) FAV.splice(i, 1);
-  else { if (FAV.length >= 8) return aviso("O início mostra no máximo 8 favoritos. Tire um antes de adicionar outro.", true); FAV.push(id); }
+  else { if (FAV.length >= 10) return aviso("O início mostra no máximo 10 favoritos. Tire um antes de adicionar outro.", true); FAV.push(id); }
   desenharFavs(); atualizarCard(id); estado();
 }
 
@@ -201,8 +201,8 @@ $("#lmover").onclick = function () { var c = $("#lcat").value; SEL.forEach(funct
 $("#lmais").onclick = function () { var n = $("#lnicho").value; SEL.forEach(function (id) { var p = achar(id); if (p.nichos.indexOf(n) < 0) p.nichos.push(n); }); desenhar(); };
 $("#lmenos").onclick = function () { var n = $("#lnicho").value; SEL.forEach(function (id) { var p = achar(id); p.nichos = p.nichos.filter(function (x) { return x !== n; }); }); desenhar(); };
 $("#lfav").onclick = function () {
-  var ok = true; SEL.forEach(function (id) { if (FAV.indexOf(id) < 0) { if (FAV.length >= 8) ok = false; else FAV.push(id); } });
-  if (!ok) aviso("O início mostra no máximo 8 favoritos; os que passaram disso não entraram.", true);
+  var ok = true; SEL.forEach(function (id) { if (FAV.indexOf(id) < 0) { if (FAV.length >= 10) ok = false; else FAV.push(id); } });
+  if (!ok) aviso("O início mostra no máximo 10 favoritos; os que passaram disso não entraram.", true);
   desenhar();
 };
 
