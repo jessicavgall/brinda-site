@@ -173,13 +173,25 @@ header.site .fale{text-decoration:none;font-size:14px;font-weight:600;color:var(
 .e4 .caixa{transform:none;opacity:1}
 .caixa .sombra{position:absolute;left:6%;right:2%;bottom:-3%;height:8%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(60,35,15,.35),transparent 70%)}
 .caixa .foto-cx{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* caixa chega aberta, a garrafa entra e as abas fecham antes do lacre */
+.caixa .boca{position:absolute;inset:0;clip-path:polygon(.7% 1.6%,80% 0,100% 6.1%,22% 7%);background:linear-gradient(#3b2a19,#6b4e30);transition:opacity .3s}
+.caixa .aba{position:absolute;transform-origin:0 100%;background:linear-gradient(to top,#c59d70,#d8b88e);box-shadow:inset 0 -2px 4px rgba(80,50,20,.25);transition:transform .3s cubic-bezier(.5,0,.4,1)}
+.caixa .aba-f{left:22%;width:78%;bottom:93%;height:17cqw;transform-origin:50% 100%;transform:rotate(-.7deg) perspective(500px) rotateX(-28deg) skewX(-5deg)}
+.caixa .aba-e{left:.7%;width:22.3%;bottom:98.4%;height:13cqw;background:linear-gradient(to top,#b88f62,#cfae84);transform:rotate(12.4deg) perspective(500px) rotateX(-20deg) skewX(22deg)}
+.e4 .caixa .aba-e{transform:rotate(12.4deg) perspective(500px) rotateX(90deg) skewX(0);transition-delay:.68s}
+.e4 .caixa .aba-f{transform:rotate(-.7deg) perspective(500px) rotateX(90deg) skewX(0);transition-delay:.78s}
+.e4 .caixa .boca{opacity:0;transition-delay:.95s}
 .caixa .ad{position:absolute;opacity:0;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:opacity .35s var(--t),transform .45s var(--t) cubic-bezier(.3,1.4,.5,1)}
-.caixa .lacre{left:62.5%;top:1.5%;width:15cqw;border-radius:2px;transform:translateX(-50%) rotate(-1deg) scale(1.35);--t:.9s}
-.caixa .r1{left:73%;top:58%;width:9cqw;border-radius:50%;transform:rotate(-10deg) scale(1.35);--t:1.15s}
-.caixa .r2{left:84%;top:54%;width:7.5cqw;border-radius:50%;transform:rotate(12deg) scale(1.35);--t:1.3s}
-.caixa .r3{left:83%;top:67%;width:8cqw;border-radius:50%;transform:rotate(-4deg) scale(1.35);--t:1.45s}
+/* lacre dobrado sobre a borda: tira em perspectiva no topo + parte colada na frente, aplicada de cima para baixo */
+.caixa .lacre{left:62.5%;top:6.55%;width:15cqw;height:0;box-shadow:none;transform:translateX(-50%) rotate(-.6deg);transition:opacity .15s var(--t);--t:1.05s}
+.lacre .lc-topo{position:absolute;left:0;bottom:0;width:100%;height:2.6cqw;transform-origin:0 100%;transform:skewX(77.6deg);background:linear-gradient(to top,#7a3532,#8c4440);box-shadow:inset 0 -.4cqw .5cqw rgba(0,0,0,.18)}
+.lacre .lc-frente{position:absolute;left:0;top:0;width:100%;height:35.9cqw;background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,0) 9%,rgba(255,255,255,.04) 60%,rgba(0,0,0,.06)),url(../img/como/adesivo-lacre.webp) 50% 100%/100% auto no-repeat;box-shadow:0 .3cqw .5cqw rgba(60,35,15,.25),inset 0 .25cqw 0 rgba(255,255,255,.12);border-radius:0 0 1px 1px;transform-origin:50% 0;transform:scaleY(0);transition:transform .35s cubic-bezier(.3,.8,.3,1) calc(var(--t) + .08s)}
+.e4 .caixa .lacre .lc-frente{transform:none}
+.caixa .r1{left:73%;top:58%;width:9cqw;border-radius:50%;transform:rotate(-10deg) scale(1.35);--t:1.4s}
+.caixa .r2{left:84%;top:54%;width:7.5cqw;border-radius:50%;transform:rotate(12deg) scale(1.35);--t:1.52s}
+.caixa .r3{left:83%;top:67%;width:8cqw;border-radius:50%;transform:rotate(-4deg) scale(1.35);--t:1.64s}
 .e4 .caixa .ad{opacity:1}
-.e4 .caixa .lacre{transform:translateX(-50%) rotate(-1deg)}.e4 .caixa .r1{transform:rotate(-10deg)}.e4 .caixa .r2{transform:rotate(12deg)}.e4 .caixa .r3{transform:rotate(-4deg)}
+.e4 .caixa .r1{transform:rotate(-10deg)}.e4 .caixa .r2{transform:rotate(12deg)}.e4 .caixa .r3{transform:rotate(-4deg)}
 .acao{position:absolute;inset:0;display:flex;align-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
 .acao.on{opacity:1;pointer-events:auto}
 .acao>div{width:100%;border-radius:18px;padding:20px}
@@ -231,7 +243,6 @@ header.site .fale{text-decoration:none;font-size:14px;font-weight:600;color:var(
 .faixa{display:flex;gap:12px;width:max-content;animation:corre 45s linear infinite}
 .faixa span,.faixa a{border-radius:999px;padding:14px 22px;font-size:15px;font-weight:600;background:#fff;color:var(--pet);white-space:nowrap;text-decoration:none;transition:background .2s,color .2s}
 .faixa a:hover{background:var(--bordo);color:#fff}
-.nichos:hover .faixa{animation-play-state:paused}
 
 /* chamada final */
 .cta{background:var(--bordo);border-radius:32px;padding:clamp(28px,5vw,64px);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
