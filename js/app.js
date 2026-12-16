@@ -4,6 +4,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var temCat = function (p, id) { return p.categoria === id || (p.categorias || []).indexOf(id) > -1; };
   var catDe = function (id) { return CATS.filter(function (c) { return c.id === id; })[0] || {}; };
   var cap = function (s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); };
   var wa = function (txt) { return "https://wa.me/" + B.whatsapp + (txt ? "?text=" + encodeURIComponent(txt) : ""); };
@@ -17,7 +18,7 @@
   var linkProd = function (p) { return "catalogo.html?p=" + encodeURIComponent(p.slug); };
   PRODS.forEach(function (p) { if (!p.fotos) p.fotos = p.foto ? [p.foto] : []; });
   // categorias sem produto ficam escondidas; aparecem sozinhas quando receberem o primeiro produto
-  CATS = CATS.filter(function (c) { return PRODS.some(function (p) { return p.categoria === c.id; }); });
+  CATS = CATS.filter(function (c) { return PRODS.some(function (p) { return temCat(p, c.id); }); });
 
   /* ---------- orçamento (guardado no navegador) ---------- */
   var orc = [];
@@ -46,7 +47,7 @@
   var casa = pagina === "home" ? "" : "index.html";
   $("#topo").innerHTML =
     '<header class="site"><div class="wrap"><a href="index.html" class="logo"><img src="img/logo.png" alt="Brinda Personalizados" width="1415" height="397"></a>' +
-    '<nav id="nav" aria-label="Menu principal"><a href="catalogo.html"' + (pagina === "catalogo" ? ' class="ativo"' : "") + '>Produtos</a><a href="' + casa + '#como">Como funciona</a><a href="' + casa + '#clientes">Quem atendemos</a><a href="' + casa + '#contato">Contato</a></nav>' +
+    '<nav id="nav" aria-label="Menu principal"><a href="catalogo.html"' + (pagina === "catalogo" ? ' class="ativo"' : "") + '>Produtos</a><a href="' + casa + '#como">Como funciona</a><a href="' + casa + '#clientes">Por nicho</a><a href="' + casa + '#contato">Contato</a></nav>' +
     '<div class="dir"><a class="fale" href="' + esc(wa(MSG_AJUDA)) + '" target="_blank" rel="noopener" aria-label="Chama a Brinda no WhatsApp">' + ICON_WA + '<span class="t"><small>Ficou na dúvida?</small>Chama a Brinda!</span><span class="tc">Na dúvida?</span></a>' +
     '<button class="btn-orc" id="abrir-orc" type="button" aria-label="Meu orçamento" title="Meu orçamento"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.3 10.8a1.6 1.6 0 0 0 1.6 1.2h8.5a1.6 1.6 0 0 0 1.5-1.2L21 7.5H6"/></svg><span class="n" id="cont">0</span></button>' +
     '<button class="menu-btn" id="menu" type="button" aria-label="Menu">☰</button></div></div></header>';
@@ -54,7 +55,7 @@
   $("#rodape").innerHTML =
     '<footer class="site"><div class="wrap"><div class="marca-r"><img src="img/logo.png" alt="Brinda Personalizados" width="1415" height="397"><p>Brindes que fazem a sua marca ser lembrada.</p></div>' +
     '<div class="col"><strong>Contato</strong><a href="' + wa() + '" target="_blank" rel="noopener">' + esc(B.whatsappExibicao) + ' (WhatsApp)</a><a href="mailto:' + B.email + '">' + esc(B.email) + '</a><a href="' + B.instagram + '" target="_blank" rel="noopener">@personalizadosbrinda</a><span>Porto Alegre · RS</span></div>' +
-    '<div class="col"><strong>Navegue</strong><a href="catalogo.html">Produtos</a><a href="' + casa + '#como">Como funciona</a><a href="' + casa + '#clientes">Quem atendemos</a><a href="' + casa + '#contato">Contato</a></div>' +
+    '<div class="col"><strong>Navegue</strong><a href="catalogo.html">Produtos</a><a href="' + casa + '#como">Como funciona</a><a href="' + casa + '#clientes">Por nicho</a><a href="' + casa + '#contato">Contato</a></div>' +
     '<div class="copy">© ' + new Date().getFullYear() + " " + esc(B.nome) + ". Todos os direitos reservados.</div></div></footer>" +
     '<a class="wpp" href="' + wa() + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + ICON_WA.replace('width="18" height="18"', "") + "</a>" +
     '<div class="overlay" id="ov"></div><div class="aviso" id="aviso" role="status"></div>' +
@@ -267,7 +268,7 @@
       $("#limpar-cor").hidden = !cor;
       var q = slugar(busca).replace(/-/g, " ");
       var r = PRODS.filter(function (p) {
-        return (atual === "todos" || p.categoria === atual) && (!nicho || (p.nichos || []).indexOf(nicho) > -1) && (!cor || temFamilia(p, cor)) && (!q || slugar(p.nome + " " + (p.descricao || "")).replace(/-/g, " ").indexOf(q) > -1);
+        return (atual === "todos" || temCat(p, atual)) && (!nicho || (p.nichos || []).indexOf(nicho) > -1) && (!cor || temFamilia(p, cor)) && (!q || slugar(p.nome + " " + (p.descricao || "")).replace(/-/g, " ").indexOf(q) > -1);
       });
       if (ordem === "nome") r = r.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
       else r = r.filter(function (p) { return p.destaque; }).concat(r.filter(function (p) { return !p.destaque; }));
