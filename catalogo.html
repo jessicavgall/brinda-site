@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png?v=3">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="css/novo.css?v=20261212b">
+<link rel="stylesheet" href="css/novo.css?v=20261216d">
 </head>
 <body data-pagina="catalogo">
 <div id="topo"></div>
@@ -40,13 +40,13 @@
 
   <section class="wrap cat-corpo">
     <aside class="filtros" aria-label="Filtros">
-      <div class="f-cat">
-        <h2>Por categoria</h2>
+      <div class="f-cat" id="bloco-cat">
+        <h2><button type="button" class="f-tit" aria-expanded="true" aria-controls="lista-cat">Por categoria <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
         <nav class="lista-cat" id="lista-cat" aria-label="Categorias"></nav>
         <label class="sel-cat"><span>Por categoria</span><select id="sel-cat"></select></label>
       </div>
-      <div class="f-cat f-nicho">
-        <h2>Por nicho</h2>
+      <div class="f-cat f-nicho fechado" id="bloco-nicho">
+        <h2><button type="button" class="f-tit" aria-expanded="false" aria-controls="lista-nicho">Por nicho <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
         <nav class="lista-cat" id="lista-nicho" aria-label="Nichos"></nav>
         <label class="sel-cat"><span>Por nicho</span><select id="sel-nicho"></select></label>
       </div>
@@ -83,6 +83,6 @@
 <script src="js/produtos-xbz.js?v=20261212a"></script>
 <script src="js/organizacao.js?v=mxjklx6l"></script>
 <script src="js/catalogo-sistema.js?v=20261216c"></script>
-<script src="js/app.js?v=20261216c"></script>
+<script src="js/app.js?v=20261216d"></script>
 </body>
 </html>

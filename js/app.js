@@ -257,6 +257,18 @@
     $("#sel-nicho").onchange = function () { nicho = ""; escolherNicho(this.value); };
     $("#sel-cat").innerHTML = itens.map(function (c) { return '<option value="' + c.id + '">' + esc(c.id === "todos" ? "Todas" : c.nome) + "</option>"; }).join("");
     $("#sel-cat").onchange = function () { escolher(this.value); };
+    /* blocos "Por categoria" e "Por nicho" com setinha (só no computador); a escolha dura enquanto a pessoa navega */
+    function abrirBloco(nome, abrir) {
+      var bl = $("#bloco-" + nome), bt = bl && $(".f-tit", bl);
+      if (!bl) return;
+      bl.classList.toggle("fechado", !abrir); bt.setAttribute("aria-expanded", abrir ? "true" : "false");
+      try { sessionStorage.setItem("brinda-bloco-" + nome, abrir ? "1" : "0"); } catch (e) {}
+    }
+    ["cat", "nicho"].forEach(function (nome) {
+      var guardado = null; try { guardado = sessionStorage.getItem("brinda-bloco-" + nome); } catch (e) {}
+      if (guardado !== null) abrirBloco(nome, guardado === "1");
+      $("#bloco-" + nome + " .f-tit").onclick = function () { abrirBloco(nome, $("#bloco-" + nome).classList.contains("fechado")); };
+    });
     function render() {
       $("#lista-cat").innerHTML = itens.map(function (c) { return '<button type="button" data-c="' + c.id + '" class="' + (c.id === atual ? "on" : "") + '">' + esc(c.id === "todos" ? "Todos os produtos" : c.nome) + "</button>"; }).join("");
       $$("#lista-cat [data-c]").forEach(function (b) { b.onclick = function () { escolher(b.dataset.c); }; });
@@ -264,6 +276,7 @@
       $("#lista-nicho").innerHTML = NICHOS.map(function (n) { return '<button type="button" data-n="' + n.id + '" class="' + (n.id === nicho ? "on" : "") + '" aria-pressed="' + (n.id === nicho) + '">' + esc(n.nome) + "</button>"; }).join("");
       $$("#lista-nicho [data-n]").forEach(function (b) { b.onclick = function () { escolherNicho(b.dataset.n); }; });
       $("#sel-nicho").value = nicho;
+      if (nicho) abrirBloco("nicho", true);
       $$("#filtro-cores button").forEach(function (b) { b.classList.toggle("on", b.dataset.cor === cor); });
       $("#limpar-cor").hidden = !cor;
       var q = slugar(busca).replace(/-/g, " ");
